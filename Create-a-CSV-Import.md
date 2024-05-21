@@ -1,5 +1,3 @@
-# CSV Import Process Documentation
-
 ## Overview
 The general process of importing CSV files involves several steps to ensure efficient handling of large datasets. This document outlines these steps and provides guidance on creating custom CSV sync/import functionality.
 
