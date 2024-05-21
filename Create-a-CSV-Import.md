@@ -48,6 +48,10 @@ Below is an example implementation of a custom CSV sync class:
 
 ```php
 class MyCustomCSVSync extends CSV_Sync {
+
+    protected string $delimiter = "\t";
+    protected int $chunkSize = 50;
+    protected string $srcEncoding = "Windows-1252";
     
     function get_sync_name(): string {
         return 'My Custom CSV Sync';
