@@ -16,12 +16,12 @@ class Products extends Sequential_Sync
     /**
      * @throws \Exception
      */
-    public function callback(): void
+    public function get_jobs(): array
     {
-        $this->enqueue(new Product_1());
-        $this->enqueue(new Product_2());
-
-        $this->start();
+        return [
+            new Product_1(),
+            new Product_2()
+        ];
     }
 
     public function schedule(): void
