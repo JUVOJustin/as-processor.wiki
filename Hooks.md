@@ -1,16 +1,13 @@
-# do_action($syncName_complete);
+# do_action($syncName/complete);
 This hook is run once all chunks of a job are processed. It is very useful to add cleanup functionality. The sync data can still be accessed at this time, meaning you can also work with that data.
+
+## Example:
+If a class child of "Sync" contains a function called "after_sync_complete" it will automatically be executed and the library will hook it up for you.
 
 ```php
 class My_Posts extends CSV_Sync
 {
     use SFTP_Sync;
-
-    public function __construct()
-    {
-        parent::__construct();
-        add_action($this->get_sync_name() . '_complete', [$this, 'after_sync_complete']);
-    }
 
     // [...] Other functions are required here
 
@@ -34,5 +31,5 @@ class My_Posts extends CSV_Sync
 }
 ```
 
-This also works for sequential syncs.
+This also works for sequential syncs. Using `add_action()` you can of course use this action hook to add your very own callbacks.
 
