@@ -51,15 +51,6 @@ class My_Posts extends CSV_Sync
 
         // If you have a notification system, you could trigger it here
         do_action('my_sync_failed_notification', $e->getMessage(), $action->get_id());
-
-        // You might want to attempt some recovery or cleanup
-        $this->cleanup_failed_sync();
-    }
-
-    private function cleanup_failed_sync(): void {
-        // Implement any necessary cleanup logic here
-        // For example, you might want to revert any partial changes
-        // or release any locks that were set during the sync process
     }
 }
 ```
@@ -72,6 +63,5 @@ The method demonstrates several generic error handling techniques:
 1. Logging the error message
 2. Storing error details in the WordPress options table
 3. Triggering a custom action for notifications (which can be hooked into by other parts of the system)
-4. Calling a cleanup method to handle any necessary recovery steps
 
 This approach provides a flexible framework for error handling that can be customized as needed for different sync implementations.
