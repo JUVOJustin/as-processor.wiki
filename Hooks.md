@@ -38,7 +38,7 @@ class My_Posts extends CSV_Sync
 {
     use SFTP_Sync;
     // [...] Other functions are required here
-    public function on_fail(\ActionScheduler_Action $action, Exception $e): void {
+    public function on_fail(\ActionScheduler_Action $action, Exception $e, int $action_id): void {
         // Log the error
         error_log("Sync failed: " . $e->getMessage());
 
@@ -46,11 +46,11 @@ class My_Posts extends CSV_Sync
         update_option('my_last_sync_error', [
             'timestamp' => current_time('mysql'),
             'message' => $e->getMessage(),
-            'action_id' => $action->get_id()
+            'action_id' => $action_id
         ]);
 
         // If you have a notification system, you could trigger it here
-        do_action('my_sync_failed_notification', $e->getMessage(), $action->get_id());
+        do_action('my_sync_failed_notification', $e->getMessage(), $action_id);
     }
 }
 ```
@@ -58,6 +58,7 @@ class My_Posts extends CSV_Sync
 In this example, the `on_fail` method is called automatically when a sync job fails. It receives two parameters:
 1. `$action`: An instance of `\ActionScheduler_Action`, which represents the failed action.
 2. `$e`: The `Exception` that caused the failure.
+3. `$action_id`: The ID if the action that caused the failure
 
 The method demonstrates several generic error handling techniques:
 1. Logging the error message
