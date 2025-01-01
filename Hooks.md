@@ -155,3 +155,26 @@
       return ProcessStatus::FINISHED; // Only clean up finished chunks
   });
   ```
+
+---
+
+### `asp/sync_data/max_wait_time`
+
+- **Description**: Filters the maximum amount of time (in seconds) the process should wait to acquire a lock before failing. This filter allows adjustment of the wait time to prevent premature failure or long waits, depending on system performance and concurrency requirements.
+- **Parameters**:
+    - `float $max_wait_time`: Default maximum time (in seconds) allowed for waiting (default: `5` seconds).
+    - `string $key`: The unique key for the synchronization data being locked.
+    - `float $total_wait_time`: The current total time (in seconds) spent waiting for the lock.
+
+- **Usage Example**:
+  ```php
+  add_filter('asp/sync_data/max_wait_time', function ($max_wait_time, $key, $total_wait_time) {
+      // Increase the wait time to 10 seconds for a specific key
+      if ($key === 'custom_key') {
+          return 10;
+      }
+
+      // Default back to the provided max wait time
+      return $max_wait_time;
+  }, 10, 3);
+  ```
