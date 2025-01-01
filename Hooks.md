@@ -99,7 +99,7 @@
 
 ---
 
-### `ASP/Chunks/Cleanup`
+### `asp/chunks/cleanup`
 
 - **Description**: A scheduled daily cron job that removes old chunk data based on configured conditions.
 - **Parameters**: None.
