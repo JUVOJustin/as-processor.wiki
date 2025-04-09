@@ -20,10 +20,10 @@
   child of "Sync" contains a function called `after_sync_complete` it will automatically be executed and the library
   will hook it up for you.
 - **Parameters**:
-    - No parameters.
+    - `string $group_name`: The group name of the sync
 - **Usage Example**:
   ```php
-  add_action('my_sync/complete', function () {
+  add_action('my_sync/complete', function ($group_name) {
       $post_ids = $this->get_sync_data('post_ids') ?: [];
         // Delete all posts that are not in the sync data
         $posts = get_posts([
