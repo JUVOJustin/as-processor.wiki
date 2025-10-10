@@ -17,7 +17,7 @@
 ### `{$sync_name}/complete`
 
 - **Description**: Triggered when all the actions within a synchronization group are completed successfully. If a class
-  child of "Sync" contains a function called `after_sync_complete` it will automatically be executed and the library
+  child of "Sync" contains a function called `on_complete` it will automatically be executed and the library
   will hook it up for you.
 - **Parameters**:
     - `string $group_name`: The group name of the sync
